@@ -80,7 +80,7 @@ styled_table = filtered_df.reset_index(drop=True).style.format({
     "estimated_salary": "${:,.2f}",
     "actual_salary": "${:,.2f}",
     "salary_diff": "${:,.2f}"
-}).applymap(
+}).map(
     lambda x: "color: green" if isinstance(x, (int, float)) and x > 0 else ("color: red" if isinstance(x, (int, float)) and x < 0 else ""),
     subset=["salary_diff"]
 )
